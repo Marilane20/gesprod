@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: gesprod
+  
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5434/gesprod_db
+    username: marailane
+    password: marilane123
+
+
+  jpa:
+    hibernate:
+      ddl-auto : update
+
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true 
+        
+
+        
+
+  messages:
+    basename: messages
+    encoding: UTF-8
+
+logging:
+  level:
+    org.hibernate.SQL : DEBUG         
