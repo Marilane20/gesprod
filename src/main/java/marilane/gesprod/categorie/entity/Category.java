@@ -1,9 +1,4 @@
 package marilane.gesprod.categorie.entity;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
-
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -13,6 +8,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -22,26 +18,30 @@ import lombok.Setter;
 import lombok.ToString;
 import marilane.gesprod.produit.entity.Produit;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
 @Entity
 @Table(name = "categories")
-@NoArgsConstructor
-@AllArgsConstructor
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Builder
 @ToString(exclude = "produits")
-
 public class Category {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(nullable = false , unique = true )
-    @Size( min = 3 , max = 48 , message = "{Size.nomCategory}")
+    @Column(nullable = false, unique = true, length = 48)
+    @NotBlank(message = "{Size.category.nomCategory}")
+    @Size(min = 3, max = 48, message = "{Size.category.nomCategory}")
     private String nomCategory;
 
-    @OneToMany(mappedBy = "category" , cascade = CascadeType.ALL , orphanRemoval = true)
-    @JsonIgnoreProperties("category")
+    @Builder.Default
+    @OneToMany(mappedBy = "category", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Produit> produits = new ArrayList<>();
 }
